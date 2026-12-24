@@ -1,6 +1,7 @@
 <section class="generations">
   <h2 class="generations__title">Générations de Pokémons :</h2>
   <p class="generations__subtitle">Les différentes générations :</p>
+  <a [routerLink]="['/pokemons']" class="generations__link">Voir les Pokémons →</a>
 
   <ul class="generations__list">
     @for (generation of generations; track generation) {

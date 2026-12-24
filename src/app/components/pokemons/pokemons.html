@@ -1,1 +1,43 @@
-<p>pokemons works!</p>
+<section class="pokemons">
+  <div class="pokemons__header">
+    <div>
+      <h2 class="pokemons__title">Les six premiers Pokémons</h2>
+      <p class="pokemons__subtitle">Dans l’ordre du Pokédex</p>
+    </div>
+    <a [routerLink]="['/']" class="pokemons__back">← Générations</a>
+  </div>
+
+  <div class="pokemons__grid">
+    @for (pokemon of pokemons; track pokemon.id) {
+      <article class="pokemon-card">
+        <div class="pokemon-card__top">
+          <h3 class="pokemon-card__name">{{ pokemon.nom }}</h3>
+          <span class="pokemon-card__num">#{{ pokemon.numero }}</span>
+        </div>
+
+        <dl class="pokemon-card__stats">
+          <div class="pokemon-card__row">
+            <dt>Catégorie</dt>
+            <dd>{{ pokemon.categorie }}</dd>
+          </div>
+          <div class="pokemon-card__row">
+            <dt>Type</dt>
+            <dd class="pokemon-card__types">
+              @for (type of pokemon.types; track type) {
+                <span class="type-badge" [attr.data-type]="type">{{ type }}</span>
+              }
+            </dd>
+          </div>
+          <div class="pokemon-card__row">
+            <dt>Taille</dt>
+            <dd>{{ formatValeur(pokemon.tailleM, 'm') }}</dd>
+          </div>
+          <div class="pokemon-card__row">
+            <dt>Poids</dt>
+            <dd>{{ formatValeur(pokemon.poidsKg, 'kg') }}</dd>
+          </div>
+        </dl>
+      </article>
+    }
+  </div>
+</section>
